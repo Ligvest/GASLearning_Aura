@@ -11,8 +11,18 @@ A Listen Server and a Client on the screenshot:
 
 [Watch multiplayer gameplay demo (YouTube)](https://www.youtube.com/watch?v=O5PlV2iPFtY)
 
-## Current state.
-Single-player, including the main menu and save/load, works end to end. Multiplayer worked throughout the GAS part of the project, but the menu added at the end of the course loads the level locally, so the host doesn't carry connected clients with them and they end up in separate worlds. Fixing it properly means routing the map load through server travel and reconciling the save system with replication, which I haven't done yet. The gameplay video and the screenshot are from a build before that change.
+## Current state
+
+Single-player and listen-server co-op both work, including the main menu and save/load.
+
+- **Map travel.** Starting a game from the menu and walking through a map entrance (the stairs to the next level) go through `ServerTravel`, so connected clients move to the new map together with the host.
+- **Saving.** Save slots belong to the host. Only the host's character is loaded from and written to them; clients start with default attributes and abilities.
+- **Death.** In single-player, death reloads the last checkpoint. With more than one player only the dead player respawns: the controller is unpossessed and restarted while the ASC, abilities and attributes stay on the PlayerState.
+
+Known limitations:
+- Client progress isn't saved and resets on map travel, since travel is non-seamless.
+- A respawned player appears at their original player start, not at the last checkpoint.
+- There is no in-game session browser or join menu. Clients connect by IP (`open <host-ip>`) or through PIE with several players.
 
 ## Tech
 
@@ -123,5 +133,5 @@ are the files worth opening first.
 
 ## Building
 
-Requires Unreal Engine 5.5.
+Requires Unreal Engine 5.8.
 Open `Aura.uproject` and let the editor compile the sources when prompted.
